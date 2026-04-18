@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ebook Reader</title>
+    <link rel="stylesheet" href="reader.css">
+</head>
+<body>
+    <div id="drop-zone" class="drop-zone">
+        <div class="drop-zone-inner">
+            <h1>Ebook Reader</h1>
+            <p>Supports EPUB, MOBI, AZW3, FB2, CBZ, and PDF</p>
+            <label for="file-input" class="file-button">Choose a file</label>
+            <input type="file" id="file-input" accept=".epub,.mobi,.azw3,.kf8,.fb2,.fbz,.cbz,.pdf" hidden>
+            <p class="hint">or drop a file anywhere on the page</p>
+        </div>
+    </div>
+
+    <aside id="sidebar" class="sidebar" hidden>
+        <div class="sidebar-header">
+            <img id="cover" alt="Cover" hidden>
+            <h2 id="title">Untitled</h2>
+            <p id="author"></p>
+        </div>
+        <nav id="toc" class="toc"></nav>
+        <div class="sidebar-footer">
+            <label><input type="radio" name="flow" value="paginated" checked> Paginated</label>
+            <label><input type="radio" name="flow" value="scrolled"> Scrolled</label>
+            <hr>
+            <label><input type="checkbox" id="dark-mode"> Dark mode</label>
+            <hr>
+            <label for="tts-voice">Voice</label>
+            <select id="tts-voice"></select>
+            <label for="tts-rate">Rate: <span id="tts-rate-value">1.0x</span></label>
+            <input type="range" id="tts-rate" min="0.5" max="2" step="0.1" value="1">
+        </div>
+    </aside>
+
+    <main id="viewer" class="viewer" hidden>
+        <header class="top-bar">
+            <button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+            <span id="status" class="status"></span>
+            <button id="tts-toggle" class="text-button" aria-label="Read aloud" title="Read aloud">▶ Read aloud</button>
+            <button id="tts-stop" class="text-button" aria-label="Stop reading" hidden>■</button>
+            <button id="open-new" class="text-button">Open file</button>
+        </header>
+        <div id="view-container" class="view-container"></div>
+        <footer class="bottom-bar">
+            <button id="prev" aria-label="Previous page">‹</button>
+            <input id="progress" type="range" min="0" max="1" step="0.0001" value="0" list="tick-marks">
+            <datalist id="tick-marks"></datalist>
+            <button id="next" aria-label="Next page">›</button>
+        </footer>
+    </main>
+
+    <div id="dim-overlay" class="dim-overlay"></div>
+    <div id="error-toast" class="error-toast" hidden></div>
+
+    <script type="module" src="reader.js"></script>
+</body>
+</html>
